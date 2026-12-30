@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TripWise - Smart Travel Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🧳 TripWise</h1>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search a city (e.g. Paris)">
+      <button id="searchBtn">Search</button>
+    </div>
+  </header>
+  <div class="container">
+    <aside class="sidebar">
+      <button class="nav-btn active" data-view="dashboard">🏠 Dashboard</button>
+      <button class="nav-btn" data-view="saved">💾 Saved Trips</button>
+      <button class="nav-btn" data-view="settings">⚙️ Settings</button>
+    </aside>
+    <main>
+      <section id="dashboardView" class="view active">
+        <h2 id="destTitle">Select a destination</h2>
+        <p id="destInfo"></p>
+        <div id="searchResults" class="results hidden"></div>
+        <div id="weatherSection" class="card hidden">
+          <h3>Weather</h3>
+          <div id="weatherInfo"></div>
+          <h4>7-Day Forecast</h4>
+          <div id="forecast" class="forecast-grid"></div>
+        </div>
+        <div id="currencySection" class="card hidden">
+          <h3>Currency Converter</h3>
+          <input type="number" id="amount" placeholder="Amount" value="1000">
+          <select id="fromCurr"><option value="INR">INR</option><option value="USD">USD</option><option value="EUR">EUR</option></select>
+          <span>→</span>
+          <select id="toCurr"><option value="EUR">EUR</option><option value="USD">USD</option><option value="GBP">GBP</option></select>
+          <button id="convertBtn">Convert</button>
+          <p id="conversionResult"></p>
+        </div>
+        <div id="itinerarySection" class="card hidden">
+          <h3>Itinerary</h3>
+          <button id="addActivityBtn">+ Add Activity</button>
+          <div id="activityList"></div>
+        </div>
+        <div id="saveSection" class="card hidden">
+          <input type="text" id="tripName" placeholder="Trip name">
+          <button id="saveTripBtn">💾 Save Trip</button>
+        </div>
+      </section>
+      <section id="savedView" class="view hidden">
+        <h2>Saved Trips</h2>
+        <div id="savedTripsList"></div>
+      </section>
+      <section id="settingsView" class="view hidden">
+        <h2>Settings</h2>
+        <button id="clearData">Clear All Data</button>
+      </section>
+    </main>
+  </div>
+  <div id="activityModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modalTitle">Add Activity</h3>
+      <form id="activityForm">
+        <input type="date" id="actDate" required>
+        <input type="time" id="actStart" required>
+        <input type="time" id="actEnd" required>
+        <input type="text" id="actTitle" placeholder="Title" required>
+        <input type="text" id="actLocation" placeholder="Location" required>
+        <select id="actCategory"><option>Sightseeing</option><option>Food</option><option>Shopping</option><option>Transport</option><option>Other</option></select>
+        <input type="number" id="actCost" placeholder="Cost" min="0">
+        <textarea id="actNotes" placeholder="Notes"></textarea>
+        <button type="submit">Save</button>
+        <button type="button" id="cancelModal">Cancel</button>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
